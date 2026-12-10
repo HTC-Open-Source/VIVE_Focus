@@ -1,0 +1,63 @@
+
+&tlmm {
+	/delete-node/ blsp2_uart3_active;
+	/delete-node/ blsp2_uart3_sleep;
+};
+&spi_12{
+	status = "disabled";
+};
+&spi_1{
+	status = "disabled";
+};
+&i2c_1{
+	status = "disabled";
+};
+
+&tlmm {
+	blsp2_uart3_active:blsp2_uart3_active {
+		mux{
+			pins = "gpio81", "gpio82", "gpio83", "gpio84";
+			function = "blsp_uart9_b";
+		};
+
+		config {
+			pins = "gpio81", "gpio82", "gpio83", "gpio84";
+			drive-strength = <2>;
+			bias-disable;
+		};
+	};
+
+	blsp2_uart3_sleep:blsp2_uart3_sleep {
+		mux{
+			pins = "gpio81", "gpio82", "gpio83", "gpio84";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio81", "gpio82", "gpio83", "gpio84";
+			drive-strength = <2>;
+			bias-disable;
+		};
+	};
+};
+
+
+&blsp2_uart3_hs {
+	status = "okay";
+
+	pinctrl-names = "sleep" ,"default";
+	pinctrl-0 = < &blsp2_uart3_sleep >;
+	pinctrl-1 = < &blsp2_uart3_active >;
+};
+
+
+&blsp1_uart1_hs {
+	status = "okay";
+};
+
+/{
+	aliases{
+	uart1 = &blsp1_uart1_hs;
+	uart2 = &blsp2_uart3_hs;
+	};
+};

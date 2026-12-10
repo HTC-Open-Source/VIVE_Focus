@@ -1,0 +1,4 @@
+config HTCCHIRP
+    tristate "Chirp driver"
+	help
+	  HTC Chirp Driver

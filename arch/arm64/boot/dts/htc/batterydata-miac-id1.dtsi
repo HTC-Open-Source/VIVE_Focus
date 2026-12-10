@@ -1,0 +1,76 @@
+qcom,miac-id1-batterydata {
+	qcom, = <24>;
+	qcom,max-voltage-uv = <4400000>;
+	qcom,nom-batt-capacity-mah = <4000>;
+	qcom,batt-id-kohm = <10>;
+	qcom,battery-beta = <3380>;
+	qcom,battery-type = "miac_id1";
+	qcom,checksum = <0x2678>;
+	qcom,gui-version = "PMI8998GUI - 2.0.0.55";
+	qcom,fastchg-current-ma = <2000>;
+	qcom,fg-cc-cv-threshold-mv = <4400>;
+
+        htc,batt_id = <1>;
+        htc,id_raw_min = <0>;
+        htc,id_raw_max = <14000>;
+
+	qcom,fg-profile-data = [
+		 5D 1F C8 05
+		 5C 0A 6B 06
+		 6F 1D CA F5
+		 17 12 5E 14
+		 84 18 23 23
+		 4B 45 2E 53
+		 56 00 00 00
+		 0E 00 00 00
+		 00 00 DD CD
+		 72 C4 79 CA
+		 1B 00 08 00
+		 3D DB 92 E5
+		 8D 06 63 F3
+		 61 F2 65 12
+		 BB 05 7C 33
+		 19 06 09 20
+		 27 00 14 00
+		 AA 1F BB 05
+		 49 0A 25 FD
+		 4F 1D EA F2
+		 42 03 D5 15
+		 4F 19 EB 22
+		 53 45 4F 53
+		 54 00 00 00
+		 0C 00 00 00
+		 00 00 C5 D5
+		 04 00 BD BB
+		 17 00 00 00
+		 3F E3 92 E5
+		 DA 06 9A F2
+		 DC D3 87 0A
+		 4F EB 31 1A
+		 AB 33 CC FF
+		 07 10 00 00
+		 70 10 66 46
+		 17 00 40 00
+		 A0 01 0A FA
+		 FF 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+		 00 00 00 00
+	];
+};
+

@@ -1,0 +1,31 @@
+/* Copyright (c) 2017, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/dts-v1/;
+
+#include "../qcom/apq8098-v2.1.dtsi"
+#include "apq8998-ipa.dtsi"
+#include "msm8998-htc_mi6-common.dtsi"
+#include "msm8998-htc_miac-xf-pinctrl.dtsi"
+#include "msm8998-htc_miac-xf-nc-pinctrl.dtsi"
+#include "msm8998-htc_miac-usb-xd.dtsi"
+#include "msm8998-htc_miac-camera-sensor-evm2.dtsi"
+#include "msm8998-htc_miac-display-xe.dtsi"
+#include "msm8998-htc_mi6-xb-uart.dtsi"
+#include "msm8998-htc_mi6-htcchirp.dtsi"
+
+/ {
+	model = "HTC Corporation. MSM8998 v2.1 MI6 XB";
+	/* A PID:484, PCBID:1 */
+	qcom,msm-id = <484 0x20001>;
+	qcom,board-id = <0x1 0>;
+};
