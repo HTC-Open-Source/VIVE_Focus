@@ -1,0 +1,189 @@
+/*
+ * Copyright (c) 2016-2017, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/*
+ * msm8998-htc_miac-display: mdss/panel configuration
+ */
+
+#include "dsi-panel-htc_miac-samsung-s6e3ha3.dtsi"
+#include "dsi-panel-htc_miac-samsung-ea8062h.dtsi"
+
+&mdss_mdp {
+	qcom,mdss-pref-prim-intf = "dsi";
+};
+
+&mdss_dsi {
+	hw-config = "split_dsi";
+};
+
+&cont_splash_mem {
+        /* qct original reg = <0x0 0x9d600000 0x0 0x02400000>; */
+        reg = <0 0x9d400000 0 0x3000000>;
+        compatible = "shared-dma-pool";
+        reusable;
+};
+
+&mdss_fb0 {
+	/delete-property/ qcom,mdss-mixer-swap;
+	memory-region = <&cont_splash_mem>;
+};
+
+&mdss_dsi0 {
+	qcom,dsi-pref-prim-pan = <&dsi_s6e3ha3_amoled_dual_video_dsc>;
+	vddi0-supply = <&lcm_vddi0>;
+	vci0-supply = <&lcm_vci0>;
+	vddi1-supply = <&lcm_vddi1>;
+	vci1-supply = <&lcm_vci1>;
+	pinctrl-names = "mdss_default", "mdss_sleep";
+	pinctrl-0 = <&mdss_dsi0_active>;
+	pinctrl-1 = <&mdss_dsi0_suspend>;
+	/delete-property/ lab-supply;
+	/delete-property/ ibb-supply;
+	/delete-property/ qcom,panel-mode-gpio;
+	/delete-property/ qcom,platform-te-gpio;
+	qcom,platform-reset-gpio = <&tlmm 93 0>;
+};
+
+&mdss_dsi1 {
+	qcom,dsi-pref-prim-pan = <&dsi_s6e3ha3_amoled_dual_video_dsc>;
+	vddi0-supply = <&lcm_vddi0>;
+	vci0-supply = <&lcm_vci0>;
+	vddi1-supply = <&lcm_vddi1>;
+	vci1-supply = <&lcm_vci1>;
+	pinctrl-names = "mdss_default", "mdss_sleep";
+	pinctrl-0 = <&mdss_dsi1_active>;
+	pinctrl-1 = <&mdss_dsi1_suspend>;
+	/delete-property/ lab-supply;
+	/delete-property/ ibb-supply;
+	/delete-property/ qcom,panel-mode-gpio;
+	/delete-property/ qcom,platform-te-gpio;
+	qcom,platform-reset-gpio = <&tlmm 94 0>;
+};
+
+&pmi8998_wled {
+	status = "disabled";
+};
+&labibb {
+	status = "disabled";
+};
+&mdss_fb2 {
+	status = "disabled";
+};
+&mdss_hdmi_tx {
+	status = "disabled";
+};
+&mdss_fb3 {
+	status = "disabled";
+};
+&mdss_dp_ctrl {
+	status = "disabled";
+};
+
+/{
+	lcm_vddi0: lcm_vddi0 {
+		compatible = "regulator-fixed";
+		regulator-name = "vddi0";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		gpio = <&pm8998_gpios 14 0>;
+		enable-active-high;
+		regulator-boot-on;
+	};
+	lcm_vci0: lcm_vci0 {
+		compatible = "regulator-fixed";
+		regulator-name = "vci0";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&pm8998_gpios 19 0>;
+		enable-active-high;
+		regulator-boot-on;
+	};
+	lcm_vddi1: lcm_vddi1 {
+		compatible = "regulator-fixed";
+		regulator-name = "vddi1";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		gpio = <&pm8998_gpios 15 0>;
+		enable-active-high;
+		regulator-boot-on;
+	};
+	lcm_vci1: lcm_vci1 {
+		compatible = "regulator-fixed";
+		regulator-name = "vci1";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&pm8998_gpios 20 0>;
+		enable-active-high;
+		regulator-boot-on;
+	};
+};
+
+/* LCD VDDI 1V8 and LCD VCI 3V3 */
+&pm8998_gpios {
+	/delete-node/ gpio@cd00;
+	/delete-node/ gpio@ce00;
+	/delete-node/ gpio@d200;
+	/delete-node/ gpio@d300;
+
+	gpio@cd00 { /* GPIO 14 */
+		reg = <0xcd00 0x100>;
+		qcom,pin-num = <0xe>;
+		qcom,mode = <1>;
+		qcom,output-type = <0>;
+		qcom,vin-sel = <0>;
+		qcom,src-sel = <0>;
+		qcom,out-strength = <1>;
+		qcom,invert = <1>;
+		qcom,master-en = <1>;
+		status = "okay";
+	};
+
+	gpio@ce00 { /* GPIO 15 */
+		reg = <0xce00 0x100>;
+		qcom,pin-num = <0xf>;
+		qcom,mode = <1>;
+		qcom,output-type = <0>;
+		qcom,vin-sel = <0>;
+		qcom,src-sel = <0>;
+		qcom,out-strength = <1>;
+		qcom,invert = <1>;
+		qcom,master-en = <1>;
+		status = "okay";
+	};
+
+	gpio@d200 { /* GPIO 19 */
+		reg = <0xd200 0x100>;
+		qcom,pin-num = <0x13>;
+		qcom,mode = <1>;
+		qcom,output-type = <0>;
+		qcom,vin-sel = <0>;
+		qcom,src-sel = <0>;
+		qcom,out-strength = <1>;
+		qcom,invert = <1>;
+		qcom,master-en = <1>;
+		status = "okay";
+	};
+
+	gpio@d300 { /* GPIO 20 */
+		reg = <0xd300 0x100>;
+		qcom,pin-num = <0x14>;
+		qcom,mode = <1>;
+		qcom,output-type = <0>;
+		qcom,vin-sel = <0>;
+		qcom,src-sel = <0>;
+		qcom,out-strength = <1>;
+		qcom,invert = <1>;
+		qcom,master-en = <1>;
+		status = "okay";
+	};
+};

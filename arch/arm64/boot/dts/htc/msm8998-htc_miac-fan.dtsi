@@ -1,0 +1,56 @@
+/*
+ * Copyright (c) 2016-2017, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/*
+ * msm8998-htc_miac-fan: fan controller configuration
+ */
+&tlmm {
+   max31760_pwr{
+		 max31760_pwr: max31760_pwr {
+			 mux {
+				pins = "gpio143";
+				function = "gpio";
+			 };
+			 config {
+				pins = "gpio143";
+				drive-strength = <2>;
+				bias-disable;
+				output-high;
+			 };
+		 };
+   };
+ };
+
+&rpm_bus {
+     rpm-regulator-ldoa28 {
+         status = "okay";
+         pm8998_l28: regulator-l28 {
+             regulator-min-microvolt = <3312000>;
+             regulator-max-microvolt = <3312000>;
+             status = "okay";
+         };
+     };
+ };
+
+&i2c_5 {
+    /* FAN MAX31760 test */
+    status = "okay";
+
+    max31760@50 {
+		compatible = "max31760";
+		reg = <0x50>;
+		interrupt-parent = <&tlmm>;
+		max31760,pwr_ena = <&tlmm 143 0x00>;
+		vdd_3v3-supply = <&pm8998_l28>;
+    };
+};

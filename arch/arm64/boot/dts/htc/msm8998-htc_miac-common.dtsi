@@ -1,0 +1,247 @@
+/* Copyright (c) 2016, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+#include "../qcom/msm8998-mtp.dtsi"
+#include "msm8998-htc_miac-display.dtsi"
+#include "msm8998-htc_miac-fan.dtsi"
+#include "msm8998-htc_miac-audio.dtsi"
+#include "msm8998-htc_miac-battery.dtsi"
+#include "msm8998-htc_miac-ipd.dtsi"
+
+&soc {
+	qcom,msm-imem@146bf000 {
+                restart_info@a94 {
+                        compatible = "htc,msm-imem-restart_info";
+                        reg = <0xa94 100>;
+                        info_size = <100>;
+                };
+	};
+
+	htc_mnemosyne@0 {
+			compatible = "htc,mnemosyne";
+			reg = <0xa1210000 0x2000>;
+			reg-names = "htc_mnemosyne_res";
+	};
+};
+
+&soc {
+	sound-9335 {
+		uart-notify-gpio = <&pmi8998_gpios 6 0>;
+	};
+};
+
+/* Remove pm8998 gpio_20 in qcom,camera and qcom,eeprom temporarily*/
+&cci {
+    qcom,camera@0 {
+		gpios = <&tlmm 13 0>,
+			<&tlmm 30 0>,
+			<&tlmm 29 0>;
+    };
+    eeprom0: qcom,eeprom@0 {
+		gpios = <&tlmm 13 0>,
+			<&tlmm 30 0>,
+			<&tlmm 29 0>,
+			<&tlmm 27 0>;
+    };
+};
+
+&soc{
+	gpio_keys{
+		/delete-node/ cam_snapshot;
+	};
+};
+
+&spmi_bus {
+	qcom,pm8998@0 {
+		qcom,power-on@800 {
+			qcom,pon_1 {
+				qcom,support-reset = <1>;
+				qcom,s1-timer = <10256>;
+				qcom,s2-timer = <500>;
+				qcom,s2-type = <8>;
+			};
+			qcom,pon_2 {
+				qcom,support-reset = <0>;
+			};
+			qcom,pon_3 {
+				qcom,support-reset = <0>;
+			};
+		};
+	};
+
+	qcom,pmi8998@3 {
+		qcom,leds@d000 {
+			red_led: qcom,rgb_0 {
+				/delete-property/ qcom,start-idx;
+				/delete-property/ qcom,idx-len;
+				/delete-property/ qcom,duty-pcts;
+				/delete-property/ linux,default-trigger;
+				qcom,start-idx = <0>;
+				qcom,idx-len = <4>;
+				qcom,duty-pcts = [FF FF 00 00];
+				qcom,use-blink;
+			};
+			green_led: qcom,rgb_1 {
+				/delete-property/ linux,default-trigger;
+				qcom,start-idx = <0>;
+				qcom,idx-len = <4>;
+				qcom,duty-pcts = [FF FF 00 00];
+				qcom,use-blink = "true";
+				qcom,default-state = "on";
+			};
+		};
+	};
+};
+
+&soc {
+	qcom,sensor-information {
+		miac_sensor_information0: miac,sensor-information-0 {
+			qcom,sensor-type = "adc";
+			qcom,sensor-name = "mb_therm";
+		};
+	};
+
+	qcom,bcl {
+		/delete-property/ qcom,bcl-hotplug-list;
+		/delete-property/ qcom,bcl-soc-hotplug-list;
+		qcom,ibat-monitor {
+			qcom,mitigation-freq-khz = <1132800>;
+			qcom,soc-low-threshold = <0>;
+		};
+	};
+};
+
+&pm8998_vadc {
+	/delete-node/chan@51;
+
+	chan@4e {
+		label = "emmc_therm";
+		reg = <0x4e>;
+		qcom,decimation = <2>;
+		qcom,pre-div-channel-scaling = <0>;
+		qcom,calibration-type = "ratiometric";
+		qcom,scale-function = <2>;
+		qcom,hw-settle-time = <2>;
+		qcom,fast-avg-setup = <0>;
+	};
+
+	chan@4f {
+		label = "mb_therm";
+		reg = <0x4f>;
+		qcom,decimation = <2>;
+		qcom,pre-div-channel-scaling = <0>;
+		qcom,calibration-type = "ratiometric";
+		qcom,scale-function = <2>;
+		qcom,hw-settle-time = <2>;
+		qcom,fast-avg-setup = <0>;
+	};
+
+	chan@50 {
+		label = "quiet_therm";
+		reg = <0x50>;
+		qcom,decimation = <2>;
+		qcom,pre-div-channel-scaling = <0>;
+		qcom,calibration-type = "ratiometric";
+		qcom,scale-function = <2>;
+		qcom,hw-settle-time = <2>;
+		qcom,fast-avg-setup = <0>;
+	};
+};
+
+&pm8998_adc_tm {
+	/delete-node/chan@51;
+
+	chan@4e {
+		label = "emmc_therm";
+		reg = <0x4e>;
+		qcom,pre-div-channel-scaling = <0>;
+		qcom,calibration-type = "ratiometric";
+		qcom,scale-function = <2>;
+		qcom,hw-settle-time = <2>;
+		qcom,btm-channel-number = <0x80>;
+		qcom,thermal-node;
+	};
+
+	chan@4f {
+		label = "mb_therm";
+		reg = <0x4f>;
+		qcom,pre-div-channel-scaling = <0>;
+		qcom,calibration-type = "ratiometric";
+		qcom,scale-function = <2>;
+		qcom,hw-settle-time = <2>;
+		qcom,btm-channel-number = <0x88>;
+		qcom,thermal-node;
+	};
+
+	chan@50 {
+		label = "quiet_therm";
+		reg = <0x50>;
+		qcom,pre-div-channel-scaling = <0>;
+		qcom,calibration-type = "ratiometric";
+		qcom,scale-function = <2>;
+		qcom,hw-settle-time = <2>;
+		qcom,btm-channel-number = <0x70>;
+		qcom,thermal-node;
+	};
+};
+
+&tlmm {
+        sdc2_cd_on: sdc2_cd_on {
+                config {
+                        pins = "gpio95";
+                        /delete-property/bias-pull-up;
+                        bias-disable;           /* No PULL */
+                        drive-strength = <2>;   /* 2 MA */
+                };
+        };
+
+        sdc2_cd_off: sdc2_cd_off {
+                config {
+                        pins = "gpio95";
+                        /delete-property/bias-pull-up;
+                        bias-disable;           /* No PULL */
+                        drive-strength = <2>;   /* 2 MA */
+                };
+        };
+};
+
+/ {
+	reserved-memory {
+		htc_reserve_region: htc_reserve_region@0 {
+				#address-cells = <2>;
+				#size-cells = <2>;
+				ranges;
+
+				htc_reserve1_mem: htc_reserve1_region@0 {
+						compatible = "removed-dma-pool";
+						no-map;
+						reg = <0 0xa1100000 0 0x00200000>;
+				};
+		};
+
+		ramoops_mem: ramoops_region@0 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0 0x88f00000 0 0x00200000>;
+		};
+	};
+
+	htc_ramoops@0 {
+		compatible = "htc,ramoops";
+		linux,contiguous-region = <&ramoops_mem>;
+		record-size = <0x00010000>;  /*  128 KB */
+		console-size = <0x00100000>; /* 1024 KB */
+		pmsg-size = <0x00080000>;    /*  512 KB */
+		ftrace-size = <0x00040000>;  /*  256 KB */
+		dump-oops = <0x1>;
+	};
+};

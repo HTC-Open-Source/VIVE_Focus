@@ -1,0 +1,162 @@
+/* Copyright (c) 2016, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+
+/*
+ * Symptom : Camera module will share the same GPIO#93 with display
+ * Solution: Delete node and integrate new setting
+ */
+
+// Display panel#1
+&tlmm {
+	pmx_mdss0: pmx_mdss0 {
+		mdss_dsi0_active: mdss_dsi0_active {
+			mux {
+				pins = "gpio94";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio94";
+				drive-strength = <2>; /* 2 mA */
+				bias-disable = <0>; /* no pull */
+			};
+		};
+		mdss_dsi0_suspend: mdss_dsi0_suspend {
+			mux {
+				pins = "gpio94";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio94";
+				drive-strength = <2>; /* 2 mA */
+				bias-disable = <0>; /* no pull */
+				/delete-property/ bias-pull-down;
+			};
+		};
+	};
+	pmx_mdss1: pmx_mdss1 {
+		mdss_dsi1_active: mdss_dsi1_active {
+			mux {
+				pins = "gpio59";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio59";
+				drive-strength = <2>; /* 2 mA */
+				bias-disable = <0>; /* no pull */
+			};
+		};
+		mdss_dsi1_suspend: mdss_dsi1_suspend {
+			mux {
+				pins = "gpio59";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio59";
+				drive-strength = <2>; /* 2 mA */
+				bias-disable = <0>; /* no pull */
+				/delete-property/ bias-pull-down;
+			};
+		};
+	};
+
+	//Remove GPIO 59 due to LCD_R RST pin
+	wcd_usbc_analog_en1 {
+		wcd_usbc_ana_en1_idle {
+			mux {
+				pins = "";
+			};
+			config {
+				pins = "";
+			};
+		};
+		wcd_usbc_ana_en1_active {
+			mux {
+				pins = "";
+			};
+			config {
+				pins = "";
+			};
+		};
+	};
+/*
+* Symptom : Camera module use GPIO#52 and GPIO#93
+* Solution: Delete node and integrate new setting
+*/
+	cam_sensor_rear_vana: cam_sensor_rear_vana {
+		/* VDIG */
+		mux {
+			pins = "gpio52","gpio93";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio52","gpio93";
+			bias-disable; /* No PULL */
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+	cam_sensor_rear_vana_sleep: cam_sensor_rear_vana_sleep {
+		/* VDIG */
+		mux {
+			pins = "gpio52","gpio93";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio52","gpio93";
+			bias-disable; /* No PULL */
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+};
+
+/*
+ * Symptom : KEY GPIO setting from PM8998 RESIN to GPIO7
+ * Solution: N/A
+ */
+&spmi_bus {
+	qcom,pm8998@0 {
+		qcom,power-on@800 {
+			qcom,pon_2 {
+				/delete-property/ linux,code;
+			};
+		};
+	};
+};
+
+&pm8998_gpios {
+	/* GPIO 7 for Vol- Key */
+	gpio@c600 {
+		status = "okay";
+		qcom,mode = <0>;
+		qcom,pull = <0>;
+		qcom,vin-sel = <0>;
+		qcom,src-sel = <0>;
+		qcom,out-strength = <1>;
+	};
+};
+
+&soc {
+	gpio_keys {
+		vol_down {
+			label = "volume_down";
+			gpios = <&pm8998_gpios 7 0x1>;
+			linux,input-type = <1>;
+			linux,code = <114>;
+			gpio-key,wakeup;
+			debounce-interval = <15>;
+		};
+	};
+};

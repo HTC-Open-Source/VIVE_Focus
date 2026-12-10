@@ -1,0 +1,242 @@
+/* Copyright (c) 2017, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&tlmm {
+	nxp_cc1_pinctrl {
+		nxp_cc1_c1_High: nxp_cc1_c1_High {
+			config {
+				pins = "gpio75";
+				bias-disable;
+				output-high;
+			};
+		};
+
+		nxp_cc1_c1_Low: nxp_cc1_c1_Low {
+			config {
+				pins = "gpio75";
+				bias-disable;
+				output-low;
+			};
+		};
+
+		nxp_cc1_c1_HighZ: nxp_cc1_c1_HighZ {
+			config {
+				pins = "gpio75";
+				bias-disable;
+				input-enable;
+			};
+		};
+
+		nxp_cc1_c2_High: nxp_cc1_c2_High {
+			config {
+				pins = "gpio76";
+				bias-disable;
+				output-high;
+			};
+		};
+
+		nxp_cc1_c2_Low: nxp_cc1_c2_Low {
+			config {
+				pins = "gpio76";
+				bias-disable;
+				output-low;
+			};
+		};
+
+		nxp_cc1_c2_HighZ: nxp_cc1_c2_HighZ {
+			config {
+				pins = "gpio76";
+				bias-disable;
+				input-enable;
+			};
+		};
+	};
+
+	nxp_cc2_pinctrl {
+		nxp_cc2_c1_High: nxp_cc2_c1_High {
+			config {
+				pins = "gpio77";
+				bias-disable;
+				output-high;
+			};
+		};
+
+		nxp_cc2_c1_Low: nxp_cc2_c1_Low {
+			config {
+				pins = "gpio77";
+				bias-disable;
+				output-low;
+			};
+		};
+
+		nxp_cc2_c1_HighZ: nxp_cc2_c1_HighZ {
+			config {
+				pins = "gpio77";
+				bias-disable;
+				input-enable;
+			};
+		};
+
+		nxp_cc2_c2_High: nxp_cc2_c2_High {
+			config {
+				pins = "gpio78";
+				bias-disable;
+				output-high;
+			};
+		};
+
+		nxp_cc2_c2_Low: nxp_cc2_c2_Low {
+			config {
+				pins = "gpio78";
+				bias-disable;
+				output-low;
+			};
+		};
+
+		nxp_cc2_c2_HighZ: nxp_cc2_c2_HighZ {
+			config {
+				pins = "gpio78";
+				bias-disable;
+				input-enable;
+			};
+		};
+	};
+
+	usbpd_cc_dir: usbpd_cc_dir {
+		mux {
+			pins = "gpio38";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio38";
+			drive-strength = <2>;
+			bias-disable;
+			input-enable;
+		};
+	};
+
+	tps61099_pinctrl {
+		tps61099_active: tps61099_active {
+			mux {
+				pins = "gpio134";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio134";
+				drive-strength = <2>;
+				bias-disable;
+				output-high;
+			};
+		};
+
+		tps61099_sleep: tps61099_sleep {
+			mux {
+				pins = "gpio134";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio134";
+				drive-strength = <2>;
+				bias-disable;
+				output-low;
+			};
+		};
+	};
+
+	usbpd_usbc_resv1: usbpd_usbc_resv1 {
+		mux {
+			pins = "gpio6";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio6";
+			drive-strength = <2>; /* 2 mA */
+			bias-pull-down; /* PULL DOWN */
+			input-enable;
+		};
+	};
+
+	usbpd_usbc_resv2: usbpd_usbc_resv2 {
+		mux {
+			pins = "gpio7";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio7";
+			drive-strength = <2>; /* 2 mA */
+			bias-pull-down; /* PULL DOWN */
+			input-enable;
+		};
+	};
+};
+
+&pm8998_gpios {
+	gpio@c800 { /* GPIO 9 - V_LED_3V3_EN - shared power for Re-drive */
+		qcom,mode = <1>;
+		qcom,output-type = <0>;
+		qcom,invert = <1>;
+		qcom,vin-sel = <0>;
+		qcom,src-sel = <0>;
+		qcom,out-strength = <1>;
+		qcom,master-en = <1>;
+		status = "okay";
+	};
+
+	gpio@ca00 { /* GPIO 11 - VCONN_5V_EN_AP */
+		qcom,mode = <1>;
+		qcom,output-type = <0>;
+		qcom,invert = <0>;
+		qcom,vin-sel = <0>;
+		qcom,src-sel = <0>;
+		qcom,out-strength = <1>;
+		qcom,master-en = <1>;
+		status = "okay";
+	};
+};
+
+&pmi8998_charger {
+	qcom,otg-cl-ua = <1000000>;
+};
+
+&soc {
+	ptn36241g {
+		compatible = "nxp,ptn36241g";
+		extcon = <&pmi8998_pdphy>;
+
+		pinctrl-names = "usbpd_cc_dir", "tps61099_active", "tps61099_sleep", "usbpd_usbc_resv1", "usbpd_usbc_resv2",
+					   "nxp_cc1_active-HH", "nxp_cc2_active-HH",
+					   "nxp_cc1_active-HZ", "nxp_cc2_active-HZ",
+					   "nxp_cc1_sleep-LL", "nxp_cc2_sleep-LL";
+
+		pinctrl-0 = <&usbpd_cc_dir>;
+		pinctrl-1 = <&tps61099_active>;
+		pinctrl-2 = <&tps61099_sleep>;
+		pinctrl-3 = <&usbpd_usbc_resv1>;
+		pinctrl-4 = <&usbpd_usbc_resv2>;
+
+		pinctrl-5 = <&nxp_cc1_c1_High  &nxp_cc1_c2_High>;     /*nxp_cc1_active-HH*/
+		pinctrl-6 = <&nxp_cc2_c1_High  &nxp_cc2_c2_High>;     /*nxp_cc2_active-HH*/
+		pinctrl-7 = <&nxp_cc1_c1_High  &nxp_cc1_c2_HighZ>;    /*nxp_cc1_active-HZ*/
+		pinctrl-8 = <&nxp_cc2_c1_High  &nxp_cc2_c2_HighZ>;    /*nxp_cc2_active-HZ*/
+
+		pinctrl-9 = <&nxp_cc1_c1_Low   &nxp_cc1_c2_Low>;      /*nxp_cc1_sleep-LL*/
+		pinctrl-10= <&nxp_cc2_c1_Low   &nxp_cc2_c2_Low>;      /*nxp_cc2_sleep-LL*/
+
+		ptn36241g,LDO_3v3_en = <&pm8998_gpios 9 0x00>;
+	};
+};
+

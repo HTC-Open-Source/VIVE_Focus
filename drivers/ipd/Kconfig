@@ -1,0 +1,4 @@
+config SENSORS_HTCIPD
+    tristate "IPD driver"
+	help
+	  HTC IPD Driver
