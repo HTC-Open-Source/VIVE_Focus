@@ -1,0 +1,169 @@
+&soc {
+	miac_batterydata: qcom,battery-data {
+		qcom,batt-id-range-pct = <20>;
+		#include "batterydata-miac-id1.dtsi"
+	};
+};
+
+&pmi8998_fg {
+	qcom,battery-data = <&miac_batterydata>;
+	qcom,fg-force-load-profile;
+	qcom,fg-jeita-thresholds = <0 15 51 60>;
+	qcom,fg-jeita-hyst-temp = <2>;
+	qcom,fg-auto-recharge-soc;
+	qcom,fg-recharge-soc-thr = <97>;
+	qcom,fg-rsense-sel = <0>;
+	qcom,fg-chg-term-current = <100>;
+	qcom,fg-sys-term-current = <(-600)>;
+	qcom,fg-cutoff-voltage = <3400>;
+};
+
+&pmi8998_charger {
+	htc,qc3-vol-limit = <10>;
+	htc,qc3-curr-limit-ma = <2200>;
+	qcom,auto-recharge-soc;
+	qcom,usb-icl-ua = <3000000>;
+	qcom,usb_conn_temp-vadc = <&pm8998_vadc>;
+	qcom,usb_conn_temp-channel = <0x16>;
+    qcom,pm8998_gpio_8-vadc = <&pm8998_vadc>;
+    qcom,pm8998_gpio_8-channel = <0x12>;
+    qcom,pm8998_gpio_9-vadc = <&pm8998_vadc>;
+    qcom,pm8998_gpio_9-channel = <0x13>;
+    qcom,pm8998_gpio_11-vadc = <&pm8998_vadc>;
+    qcom,pm8998_gpio_11-channel = <0x15>;
+    qcom,pm8998_gpio_22-vadc = <&pm8998_vadc>;
+    qcom,pm8998_gpio_22-channel = <0x18>;
+};
+
+/ {
+	htc_battery_store {
+		compatible = "htc,htc_battery_store";
+		htc,stored-batt-magic-num = <(-1)>;
+		htc,stored-batt-soc = <(-1)>;
+		htc,stored-batt-update-time = <(-1)>;
+		htc,stored-batt-temperature = <(-1)>;
+		htc,stored-batt-total-level = <0>;
+		htc,stored-batt-overheat-sec = <0>;
+		htc,stored-batt-first-use = <0>;
+		htc,stored-batt-checksum = <0>;
+        };
+
+	htc_battery_dt {
+		compatible = "htc,htc_battery_dt";
+		htc,qc3-curr-limit-ma = <2200>;
+		htc,batt-full-current-ma = <600>;
+		htc,fastchg-current-ma = <2000>;
+	};
+};
+
+/* usb port temperature adc */
+&pm8998_gpios {
+	gpio@cb00 {
+		reg = <0xcb00 0x100>;
+		qcom,pin-num = <12>;
+		status = "okay";
+		qcom,mode = <0>;
+		qcom,pull = <5>;
+		qcom,vin-sel = <0>;
+		qcom,src-sel = <0>;
+		qcom,master-en = <1>;
+	};
+    gpio@c700 {
+        reg = <0xc700 0x100>;
+        qcom,pin-num = <8>;
+        status = "okay";
+        qcom,mode = <0>;
+        qcom,pull = <5>;
+        qcom,vin-sel = <0>;
+        qcom,src-sel = <0>;
+        qcom,master-en = <1>;
+    };
+    gpio@c800 {
+        reg = <0xc800 0x100>;
+        qcom,pin-num = <9>;
+        status = "okay";
+        qcom,mode = <0>;
+        qcom,pull = <5>;
+        qcom,vin-sel = <0>;
+        qcom,src-sel = <0>;
+        qcom,master-en = <1>;
+    };
+    gpio@ca00 {
+        reg = <0xca00 0x100>;
+        qcom,pin-num = <11>;
+        status = "okay";
+        qcom,mode = <0>;
+        qcom,pull = <5>;
+        qcom,vin-sel = <0>;
+        qcom,src-sel = <0>;
+        qcom,master-en = <1>;
+    };
+    gpio@d500 {
+        reg = <0xd500 0x100>;
+        qcom,pin-num = <22>;
+        status = "okay";
+        qcom,mode = <0>;
+        qcom,pull = <5>;
+        qcom,vin-sel = <0>;
+        qcom,src-sel = <0>;
+        qcom,master-en = <1>;
+    };
+};
+
+&pm8998_vadc {
+	chan@16 {
+		label = "usb_conn_temp";
+		reg = <0x16>;
+		qcom,decimation = <0>;
+		qcom,pre-div-channel-scaling = <0>;
+		qcom,calibration-type = "ratiometric";
+		qcom,scale-function = <0>;
+		qcom,hw-settle-time = <1>;	/* 100us hardware settle time */
+		qcom,fast-avg-setup = <2>;	/* average 4 samples */
+		qcom,cal-val = <0>;
+	};
+    chan@12 {
+        label = "pm8998_gpio_8";
+        reg = <0x12>;
+        qcom,decimation = <0>;
+        qcom,pre-div-channel-scaling = <0>;
+        qcom,calibration-type = "ratiometric";
+        qcom,scale-function = <0>;
+        qcom,hw-settle-time = <1>;  /* 100us hardware settle time */
+        qcom,fast-avg-setup = <2>;  /* average 4 samples */
+        qcom,cal-val = <0>;
+    };
+    chan@13 {
+        label = "pm8998_gpio_9";
+        reg = <0x13>;
+        qcom,decimation = <0>;
+        qcom,pre-div-channel-scaling = <0>;
+        qcom,calibration-type = "ratiometric";
+        qcom,scale-function = <0>;
+        qcom,hw-settle-time = <1>;  /* 100us hardware settle time */
+        qcom,fast-avg-setup = <2>;  /* average 4 samples */
+        qcom,cal-val = <0>;
+    };
+    chan@15 {
+        label = "pm8998_gpio_11";
+        reg = <0x15>;
+        qcom,decimation = <0>;
+        qcom,pre-div-channel-scaling = <0>;
+        qcom,calibration-type = "ratiometric";
+        qcom,scale-function = <0>;
+        qcom,hw-settle-time = <1>;  /* 100us hardware settle time */
+        qcom,fast-avg-setup = <2>;  /* average 4 samples */
+        qcom,cal-val = <0>;
+    };
+    chan@18 {
+        label = "pm8998_gpio_22";
+        reg = <0x18>;
+        qcom,decimation = <0>;
+        qcom,pre-div-channel-scaling = <0>;
+        qcom,calibration-type = "ratiometric";
+        qcom,scale-function = <0>;
+        qcom,hw-settle-time = <1>;  /* 100us hardware settle time */
+        qcom,fast-avg-setup = <2>;  /* average 4 samples */
+        qcom,cal-val = <0>;
+    };
+};

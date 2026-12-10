@@ -1,0 +1,65 @@
+/*
+ * Copyright (c) 2016-2017, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/*
+ * msm8998-htc_miac-ipd: ipd driver configuration
+ */
+
+&pm8998_gpios {
+	gpio@c700 {	/* GPIO 8 */
+		reg = <0xc700 0x100>;
+		qcom,pin-num = <8>;
+		status = "okay";
+		qcom,mode = <0>;
+		qcom,pull = <5>;
+		qcom,vin-sel = <0>;
+		qcom,src-sel = <0>;
+		qcom,master-en = <1>;
+	};
+};
+
+&rpm_bus {
+     rpm-regulator-ldoa18 {
+         status = "okay";
+         pm8998_l18: regulator-l18 {
+             regulator-min-microvolt = <1800000>;
+             regulator-max-microvolt = <1800000>;
+             qcom,init-voltage = <1800000>;
+             status = "okay";
+			 regulator-boot-on;
+         };
+     };
+ };
+
+&pm8998_vadc {
+        chan@12 {	/* GPIO 8 */
+                label = "ipd";
+                reg = <0x12>;
+                qcom,decimation = <0>;
+                qcom,pre-div-channel-scaling = <0>;
+                qcom,calibration-type = "ratiometric";
+                qcom,scale-function = <0>;
+                qcom,hw-settle-time = <1>;
+                qcom,fast-avg-setup = <2>;
+                qcom,cal-val = <0>;
+        };
+};
+
+&soc {
+	htcipd {
+			compatible = "htc,ipd";
+			qcom,ipd-vadc = <&pm8998_vadc>;
+			qcom,ipd-channel = <0x12>;
+			ipd1v8-supply = <&pm8998_l18>;
+	};
+};

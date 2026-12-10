@@ -1,0 +1,41 @@
+&tlmm {
+	sd_attach:sd_attach {
+		mux{
+			pins = "gpio138","gpio140";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio138","gpio140";
+			drive-strength = <2>;
+			bias-disable;
+			output-high;
+		};
+	};
+
+	sd_detach:sd_detach {
+		mux{
+			pins = "gpio138","gpio140";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio138","gpio140";
+			drive-strength = <2>;
+			bias-disable;
+			output-low;
+		};
+	};
+};
+
+
+
+&sdhc_2{
+
+	pinctrl-names = "active", "sleep","sd_attach", "sd_detach";
+	pinctrl-0 = <&sdc2_clk_on  &sdc2_cmd_on &sdc2_data_on &sdc2_cd_on>;
+	pinctrl-1 = <&sdc2_clk_off &sdc2_cmd_off &sdc2_data_off &sdc2_cd_off>;
+	pinctrl-2 = <&sd_attach>;
+	pinctrl-3 = <&sd_detach>;
+
+};

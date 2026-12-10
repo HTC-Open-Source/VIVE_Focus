@@ -1,0 +1,98 @@
+/* Copyright (c) 2016, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/*
+* Symptom : Camera module use GPIO#52 and GPIO#147
+* Solution: Delete node and integrate new setting
+*/
+&tlmm {
+	cam_sensor_rear_vana: cam_sensor_rear_vana {
+		/* VDIG */
+		mux {
+			pins = "gpio52","gpio147";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio52","gpio147";
+			bias-disable; /* No PULL */
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+	cam_sensor_rear_vana_sleep: cam_sensor_rear_vana_sleep {
+		/* VDIG */
+		mux {
+			pins = "gpio52","gpio147";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio52","gpio147";
+			bias-disable; /* No PULL */
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
+/* Panel RESET, and TE pins */
+	pmx_mdss0: pmx_mdss0 {
+		mdss_dsi0_active: mdss_dsi0_active {
+			mux {
+				pins = "gpio93","gpio97";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio93","gpio97";
+				drive-strength = <2>; /* 2 mA */
+				bias-disable = <0>; /* no pull */
+			};
+		};
+		mdss_dsi0_suspend: mdss_dsi0_suspend {
+			mux {
+				pins = "gpio93","gpio97";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio93","gpio97";
+				drive-strength = <2>; /* 2 mA */
+				bias-disable = <0>; /* no pull */
+				/delete-property/ bias-pull-down;
+			};
+		};
+	};
+	pmx_mdss1: pmx_mdss1 {
+		mdss_dsi1_active: mdss_dsi1_active {
+			mux {
+				pins = "gpio94","gpio98";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio94","gpio98";
+				drive-strength = <2>; /* 2 mA */
+				bias-disable = <0>; /* no pull */
+			};
+		};
+		mdss_dsi1_suspend: mdss_dsi1_suspend {
+			mux {
+				pins = "gpio94","gpio98";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio94","gpio98";
+				drive-strength = <2>; /* 2 mA */
+				bias-disable = <0>; /* no pull */
+				/delete-property/ bias-pull-down;
+			};
+		};
+	};
+};

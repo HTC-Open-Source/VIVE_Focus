@@ -1,0 +1,85 @@
+/*
+ * Copyright (c) 2016-2017, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/*
+ * msm8998-htc_miac-display-xe: mdss/panel xe/xf pinctrl configuration
+ */
+
+/{
+	lcm_elvdd_dis0: lcm_elvdd_dis0 {
+		compatible = "regulator-fixed";
+		regulator-name = "elvdd_dis0";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		gpio = <&pm8998_gpios 10 0>;
+		enable-active-high;
+		regulator-boot-on;
+	};
+};
+
+&pm8998_gpios {
+	/delete-node/ gpio@c900;
+
+	gpio@c900 {/* GPIO 10 */
+		reg = <0xc900 0x100>;
+		qcom,pin-num = <0xa>;
+		qcom,mode = <1>;
+		qcom,output-type = <0>;
+		qcom,vin-sel = <0>;
+		qcom,src-sel = <0>;
+		qcom,out-strength = <1>;
+		qcom,invert = <1>;
+		qcom,master-en = <1>;
+		status = "okay";
+	};
+};
+
+&mdss_dsi0 {
+	lcm_elvdd_dis0-supply = <&lcm_elvdd_dis0>;
+};
+
+&mdss_dsi1 {
+	lcm_elvdd_dis0-supply = <&lcm_elvdd_dis0>;
+};
+
+&mdss_mdp {
+	dsi_panel_pwr_supply_s6e3ha3: dsi_panel_pwr_supply_s6e3ha3 {
+		qcom,panel-supply-entry@4 {
+			reg = <0>;
+			qcom,supply-name = "lcm_elvdd_dis0";
+			qcom,supply-min-voltage = <1800000>;
+			qcom,supply-max-voltage = <1800000>;
+			qcom,supply-enable-load = <62000>;
+			qcom,supply-disable-load = <80>;
+			qcom,supply-pre-on-sleep = <0>;
+			qcom,supply-post-on-sleep = <0>;
+			qcom,supply-pre-off-sleep = <0>;
+			qcom,supply-post-off-sleep = <0>;
+		};
+    };
+
+	dsi_panel_pwr_supply_ea8062h: dsi_panel_pwr_supply_ea8062h {
+		qcom,panel-supply-entry@4 {
+			reg = <0>;
+			qcom,supply-name = "lcm_elvdd_dis0";
+			qcom,supply-min-voltage = <1800000>;
+			qcom,supply-max-voltage = <1800000>;
+			qcom,supply-enable-load = <62000>;
+			qcom,supply-disable-load = <80>;
+			qcom,supply-pre-on-sleep = <0>;
+			qcom,supply-post-on-sleep = <0>;
+			qcom,supply-pre-off-sleep = <0>;
+			qcom,supply-post-off-sleep = <0>;
+		};
+    };
+};

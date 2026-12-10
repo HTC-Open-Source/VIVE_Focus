@@ -1,0 +1,75 @@
+/*
+ * Copyright (c) 2016-2017, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/*
+ * msm8998-htc_miac-chirp: chirp driver configuration
+ */
+
+&tlmm {
+   chirp{
+		 chirp_reset {
+			 mux {
+				pins = "gpio85";
+				function = "gpio";
+			 };
+			 config {
+				pins = "gpio85";
+				drive-strength = <2>;
+				bias-disable;
+				output-high;
+			 };
+		 };
+		 chirp_boot0 {
+			 mux {
+				pins = "gpio136";
+				function = "gpio";
+			 };
+			 config {
+				pins = "gpio136";
+				drive-strength = <2>;
+				bias-disable;
+				output-low;
+			 };
+		 };
+   };
+};
+
+
+&soc {
+	chirp {
+			compatible = "htc,chirp";
+			chirp_reset	= <&tlmm 85 0>;
+			chirp_boot0	= <&tlmm 136 0>;
+			chirp_ldo10-supply	= <&pm8998_l10>;
+			chirp_ldo15-supply      = <&pm8998_l15>;
+	};
+};
+
+&pm8998_l10 {
+	regulator-min-microvolt = <3312000>;
+	regulator-max-microvolt = <3312000>;
+	status = "okay";
+	qcom,init-enable;
+};
+
+&pm8998_l15 {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+	status = "okay";
+	qcom,init-enable;
+};
+
+
+
+
+
