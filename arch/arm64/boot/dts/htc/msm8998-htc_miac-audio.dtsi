@@ -1,0 +1,146 @@
+/*
+ * Copyright (c) 2016-2017, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/*
+ * msm8998-htc_miac-audio: audio path setting
+ */
+
+&slim_aud {
+	/* Delete tavil_codec due to we use tasha_codec */
+	/delete-node/ tavil_codec;
+
+	tasha_codec {
+		msm_cdc_pinctrll {
+			/* Delete pinctrl property for spkr_1 */
+			/delete-property/ pinctrl-0;
+			/delete-property/ pinctrl-1;
+		};
+		/delete-node/ swr_master; /* Don't enable WSA */
+	};
+};
+
+&tlmm {
+	/* Delete node for spkr_1 */
+	/delete-node/ spkr_1_sd_n;
+	/delete-node/ cdc_reset_ctrl;
+
+	/* Set wcd reset pin to GPIO#116 */
+	cdc_reset_ctrl {
+		cdc_reset_sleep: cdc_reset_sleep {
+			mux {
+				pins = "gpio116";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio116";
+				drive-strength = <16>;
+				bias-disable;
+				output-low;
+			};
+		};
+		cdc_reset_active: cdc_reset_active {
+			mux {
+				pins = "gpio116";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio116";
+				drive-strength = <16>;
+				bias-pull-down;
+				output-high;
+			};
+		};
+	};
+
+};
+
+&rpm_bus {
+	/* LDO9, power rail for VDD_P5, VDD_P5 is the power domian of CPU GPIO#111 */
+	rpm-regulator-ldoa9 {
+		status = "okay";
+		pm8998_l9: regulator-l9 {
+			status = "okay";
+			/*HTC_START*/
+			/*regulator-always-on;*/
+			/*HTC_END*/
+		};
+	};
+};
+
+&pmi8998_gpios {
+	/* GPIO 6 for audio/uart debug enable pin */
+	gpio@c500 {
+		qcom,mode = <0>;
+		qcom,pull = <5>;
+		qcom,vin-sel = <1>;
+		qcom,src-sel = <0>;
+		qcom,master-en = <1>;
+		status = "okay";
+	};
+};
+
+&soc {
+	/* Delete unused GPIO pinctrl */
+	/delete-node/ msm_cdc_pinctrl@59;
+	/delete-node/ msm_cdc_pinctrl@60;
+	/delete-node/ msm_cdc_pinctrl@64;
+	/delete-node/ msm_cdc_pinctrl@75;
+
+	/* Delete sound-tavil due to we use sound-9335 */
+	/delete-node/ sound-tavil;
+
+	/* Delete wdsp feature */
+	/delete-node/ qcom,wcd-dsp-mgr;
+
+	sound-9335 {
+		compatible = "htc,miac-snd";
+		qcom,model = "msm8998-miac-snd-card";
+
+		qcom,audio-routing =
+			"RX_BIAS", "MCLK",
+			"AMIC2", "MIC BIAS2",
+			"MIC BIAS2", "Headset Mic",
+			"DMIC1", "MIC BIAS1",
+			"MIC BIAS1", "Handset Mic",
+			"DMIC3", "MIC BIAS3",
+			"MIC BIAS3", "Handset Mic",
+			"Lineout_1 amp", "LINEOUT1",
+			"Lineout_2 amp", "LINEOUT2";
+
+		qcom,msm-mbhc-hphl-swh = <1>;
+		qcom,msm-mbhc-gnd-swh = <1>;
+
+		spk-amp-gpio-en	= <&tlmm 111 0>;
+		aud-mute-gpio	= <&tlmm 90 0>;
+
+		asoc-codec = <&stub_codec>, <&ext_disp_audio_codec>;
+		asoc-codec-names = "msm-stub-codec.1",
+				   "msm-ext-disp-audio-codec-rx";
+
+		/delete-property/ qcom,mbhc-audio-jack-type;
+		/delete-property/ qcom,wsa-devs;
+		qcom,wsa-max-devs = <0>;
+		/delete-property/ qcom,wsa-aux-dev-prefix;
+		/delete-property/ qcom,hph-en1-gpio;
+		/delete-property/ qcom,hph-en0-gpio;
+		/delete-property/ qcom,us-euro-gpios;
+	};
+
+	/* Set wcd reset pin to GPIO#116 */
+	wcd_rst_gpio: msm_cdc_pinctrl@116 {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&cdc_reset_active>;
+		pinctrl-1 = <&cdc_reset_sleep>;
+	};
+};

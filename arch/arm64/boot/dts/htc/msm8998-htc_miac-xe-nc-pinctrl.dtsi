@@ -1,0 +1,205 @@
+/* Copyright (c) 2017, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&soc {
+	tlmm: pinctrl@03400000 {
+		/* gpio32 ~ gpio33 */
+		i2c_2 {
+			i2c_2_active: i2c_2_active {
+				mux {
+					/delete-property/ pins;
+				};
+
+				config {
+					/delete-property/ pins;
+				};
+			};
+
+			i2c_2_sleep: i2c_2_sleep {
+				mux {
+					/delete-property/ pins;
+				};
+
+				config {
+					/delete-property/ pins;
+				};
+			};
+		};
+
+		/* gpio55 ~ gpio56 */
+		i2c_7 {
+			i2c_7_active: i2c_7_active {
+				mux {
+					/delete-property/ pins;
+				};
+
+				config {
+					/delete-property/ pins;
+				};
+			};
+
+			i2c_7_sleep: i2c_7_sleep {
+				mux {
+					/delete-property/ pins;
+				};
+
+				config {
+					/delete-property/ pins;
+				};
+			};
+		};
+
+		/* gpio36 */
+		pcie0 {
+			pcie0_clkreq_default: pcie0_clkreq_default {
+				mux {
+					/delete-property/ pins;
+				};
+
+				config {
+					/delete-property/ pins;
+				};
+			};
+		};
+
+		/* gpio79 ~ gpio83 */
+		sec_mi2s_mclk {
+			sec_mi2s_mclk_sleep: sec_mi2s_mclk_sleep {
+				mux {
+					/delete-property/ pins;
+				};
+
+				config {
+					/delete-property/ pins;
+				};
+			};
+
+			sec_mi2s_mclk_active: sec_mi2s_mclk_active {
+				mux {
+					/delete-property/ pins;
+				};
+
+				config {
+					/delete-property/ pins;
+				};
+			};
+		};
+
+		sec_mi2s {
+			sec_mi2s_sleep: sec_mi2s_sleep {
+				mux {
+					/delete-property/ pins;
+				};
+
+				config {
+					/delete-property/ pins;
+				};
+			};
+
+			sec_mi2s_active: sec_mi2s_active {
+				mux {
+					/delete-property/ pins;
+				};
+
+				config {
+					/delete-property/ pins;
+				};
+			};
+		};
+
+		sec_mi2s_sd0 {
+			sec_mi2s_sd0_sleep: sec_mi2s_sd0_sleep {
+				mux {
+					/delete-property/ pins;
+				};
+
+				config {
+					/delete-property/ pins;
+				};
+			};
+
+			sec_mi2s_sd0_active: sec_mi2s_sd0_active {
+				mux {
+					/delete-property/ pins;
+				};
+
+				config {
+					/delete-property/ pins;
+				};
+			};
+		};
+
+		sec_mi2s_sd1 {
+			sec_mi2s_sd1_sleep: sec_mi2s_sd1_sleep {
+				mux {
+					/delete-property/ pins;
+				};
+
+				config {
+					/delete-property/ pins;
+				};
+			};
+
+			sec_mi2s_sd1_active: sec_mi2s_sd1_active {
+				mux {
+					/delete-property/ pins;
+				};
+
+				config {
+					/delete-property/ pins;
+				};
+			};
+		};
+	};
+};
+
+&tlmm {
+	/* gpio49 */
+	wcd_gnd_mic_swap {
+		wcd_gnd_mic_swap_idle: wcd_gnd_mic_swap_idle {
+			mux {
+				/delete-property/ pins;
+			};
+			config {
+				/delete-property/ pins;
+			};
+		};
+		wcd_gnd_mic_swap_active: wcd_gnd_mic_swap_active {
+			mux {
+				/delete-property/ pins;
+			};
+			config {
+				/delete-property/ pins;
+			};
+		};
+	};
+
+	/* gpio112 */
+	spkr_2_sd_n {
+		spkr_2_sd_n_sleep: spkr_2_sd_n_sleep {
+			mux {
+				/delete-property/ pins;
+			};
+			config {
+				/delete-property/ pins;
+			};
+		};
+		spkr_2_sd_n_active: spkr_2_sd_n_active {
+			mux {
+				/delete-property/ pins;
+			};
+			config {
+				/delete-property/ pins;
+			};
+		};
+	};
+};
